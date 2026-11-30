@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurtleBot3 Lime no Isaac Sim 6.2, na NVIDIA Brev · LABRIOT</title>
+<meta name="description" content="Receita testada pelo LABRIOT (UTFPR Ponta Grossa) para rodar os 16 tutoriais do TurtleBot3 Lime com Isaac Sim 6.2 e ROS 2 Jazzy numa máquina da NVIDIA Brev: passo a passo, os dois arquivos e os vídeos da rodada.">
+<meta property="og:title" content="TurtleBot3 Lime no Isaac Sim 6.2, na NVIDIA Brev">
+<meta property="og:description" content="Os 16 tutoriais do TurtleBot3 Lime rodando na nuvem em cerca de 1h35, por cerca de US$ 1,90, com 20 de 20 checks aprovados. Receita e vídeos do LABRIOT.">
+<meta property="og:image" content="capa.png">
+<link rel="icon" href="../../assets/img/labriot-logo-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<style>
+.capa{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.meta{color:var(--muted);font-size:15px;margin:0 0 18px}
+.passos{display:grid;gap:18px;counter-reset:p;margin:0;padding:0;list-style:none}
+.passos>li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.passos>li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:14px}
+.passos p{margin:2px 0 8px}
+.ajustes{margin:0;padding-left:22px;display:grid;gap:10px}
+.ajustes li{color:var(--muted)}
+.ajustes b{color:var(--text)}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:760px){.videos{grid-template-columns:1fr}}
+.videos .fig video{display:block;aspect-ratio:16/9;background:#0B100D}
+.arquivos{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/img/labriot-logo-64.png" alt="">LABRIOT</a>
+    <nav class="links">
+      <a href="#resultado"><span lang="pt">Resultado</span><span lang="en">Result</span></a>
+      <a href="#passos"><span lang="pt">Passo a passo</span><span lang="en">Step by step</span></a>
+      <a href="#videos"><span lang="pt">Vídeos</span><span lang="en">Videos</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="badges">
+        <span class="badge hl"><span lang="pt">Ensino · robótica</span><span lang="en">Teaching · robotics</span></span>
+        <span class="badge">Isaac Sim 6.2 · ROS 2 Jazzy</span>
+        <span class="badge"><span lang="pt">Testado em 30/11/2026</span><span lang="en">Tested on Nov 30, 2026</span></span>
+      </div>
+      <h1><span lang="pt">TurtleBot3 Lime no Isaac Sim, <span class="hl">na nuvem</span></span><span lang="en">TurtleBot3 Lime in Isaac Sim, <span class="hl">in the cloud</span></span></h1>
+      <p class="lede" lang="pt">Os 16 tutoriais do TurtleBot3 Lime rodaram numa máquina da NVIDIA Brev em cerca de 1h35, por cerca de US$ 1,90, com os 20 checks automáticos aprovados. Esta página traz a receita ajustada para você repetir na sua conta e os vídeos dessa rodada.</p>
+      <p class="lede" lang="en">All 16 TurtleBot3 Lime tutorials ran on an NVIDIA Brev machine in about 1 h 35 min, for about US$ 1.90, with all 20 automatic checks passing. This page has the adjusted recipe to repeat it on your own account and the videos from that run.</p>
+      <p class="meta">LABRIOT · UTFPR Ponta Grossa</p>
+      <div class="cta">
+        <a class="btn primary" href="#passos"><span lang="pt">Ver o passo a passo</span><span lang="en">See the steps</span></a>
+        <a class="btn ghost" href="#videos"><span lang="pt">Ver os vídeos</span><span lang="en">Watch the videos</span></a>
+      </div>
+    </div>
+    <img class="capa" src="capa.png" width="1280" height="720" alt="Red bowl with three bananas inside, placed there by the simulated TurtleBot3 Lime in tutorial 16">
+  </div>
+</div></div>
+
+<section id="resultado"><div class="wrap">
+  <h2><span lang="pt">Resultado da rodada de teste</span><span lang="en">Test run result</span></h2>
+  <p class="sub" lang="pt">Rodada sem janela, com gravação de vídeo, dos tutoriais 00 a 16 (mais as checagens 03vs, 07ros, 11map e 14nav), numa <code>hyperstack_L40</code>: L40 de 48 GB, 28 vCPU, 56 GB de RAM e 725 GB de disco em <code>/ephemeral</code>. A Brev entregou Ubuntu 22.04.5 com driver 570.195.</p>
+  <p class="sub" lang="en">Headless run with video recording of tutorials 00 to 16 (plus the 03vs, 07ros, 11map and 14nav checks), on a <code>hyperstack_L40</code>: 48 GB L40, 28 vCPU, 56 GB RAM and 725 GB of disk at <code>/ephemeral</code>. Brev provided Ubuntu 22.04.5 with driver 570.195.</p>
+  <div class="stats">
+    <div class="stat"><b>20/20</b><span lang="pt">checks aprovados</span><span lang="en">checks passed</span></div>
+    <div class="stat"><b>~25 min</b><span lang="pt">de instalação</span><span lang="en">to install</span></div>
+    <div class="stat"><b>~1h05</b><span lang="pt">para os 16 tutoriais</span><span lang="en">for the 16 tutorials</span></div>
+    <div class="stat"><b><span lang="pt">US$ 1,90</span><span lang="en">US$ 1.90</span></b><span lang="pt">~1h35 a US$ 1,20/h</span><span lang="en">~1 h 35 min at US$ 1.20/h</span></div>
+  </div>
+  <p class="sub" lang="pt" style="margin-top:18px">O projeto mede um pico de cerca de 3,5 GB de VRAM, então uma GPU de 24 GB com RT cores (L4, A10G, RTX 4090) deve bastar. Isso não foi testado aqui. A A100 não serve, porque não tem os RT cores que o Isaac Sim exige.</p>
+  <p class="sub" lang="en" style="margin-top:18px">The project measures a VRAM peak of about 3.5 GB, so a 24 GB GPU with RT cores (L4, A10G, RTX 4090) should be enough. That was not tested here. An A100 will not work, because it lacks the RT cores Isaac Sim needs.</p>
+</div></section>
+
+<section id="ajustes"><div class="wrap">
+  <h2><span lang="pt">O que muda em relação ao README</span><span lang="en">What changes from the README</span></h2>
+  <p class="sub" lang="pt">O tutorial original foi escrito para um PC com Ubuntu 24.04. Na Brev são precisos estes ajustes, todos já incluídos no script da receita.</p>
+  <p class="sub" lang="en">The original tutorial was written for a PC with Ubuntu 24.04. On Brev these adjustments are needed; the recipe script already includes all of them.</p>
+  <ol class="ajustes" lang="pt">
+    <li><b>A Brev entrega Ubuntu 22.04, e o repositório pede 24.04.</b> A ROS 2 Jazzy que vem com o Isaac Sim 6.2 só roda no 24.04, então o Isaac Sim roda dentro de um contêiner <code>ubuntu:24.04</code> com GPU (<code>Dockerfile.isaac24</code>). O contêiner ROS do repositório já é 24.04 e roda ao lado sem mudança.</li>
+    <li><b>Compile o workspace ROS 2 antes dos tutoriais 10 a 16:</b> <code>./scripts/build_ws.sh</code>. O <code>tools/run_all_checks.sh</code> não faz isso. Sem o build, o tutorial 10 dá <code>0/4 objects detected</code> (<code>Package 'lime_yolo' not found</code>) e os de Nav2 e MoveIt falham pelo mesmo motivo.</li>
+    <li><b>Não crie um segundo <code>nvidia_icd.json</code> no contêiner.</b> O toolkit da NVIDIA já monta <code>/etc/vulkan/icd.d/nvidia_icd.json</code>; com dois arquivos, o <code>omni.rtx</code> acusa "Multiple ICDs".</li>
+    <li><b>O contêiner precisa de um usuário com nome para o seu UID.</b> O Dockerfile cria o usuário <code>lime</code>; sem ele, o OptiX avisa "Failed to obtain username".</li>
+    <li><b>O <code>git clone</code> do README aponta para <code>an-robotics/...</code>.</b> Use o fork do LABRIOT: <a href="https://github.com/ItamarIliuk/turtlebot3-lime-isaac-sim">ItamarIliuk/turtlebot3-lime-isaac-sim</a>.</li>
+    <li><b>O driver 570 da Brev funcionou</b>, embora o projeto tenha sido testado no 580.</li>
+    <li><b><code>build_ws.sh</code> e <code>run_ros.sh</code> usam o Docker do host:</b> rode-os fora do contêiner do Isaac Sim. O <code>run_all_checks.sh</code> roda dentro dele e liga o contêiner ROS pelo socket do Docker.</li>
+    <li><b>O tipo <code>excesssupply_RTX4090</code> aparece no <code>brev search</code>, mas o <code>brev create</code> o recusa</b> ("not a recognized type"). Passe uma lista de tipos em <code>--type</code> para ter uma reserva. Os tipos da AWS e do GCP vêm com 10 GB de disco e só servem com o disco aumentado para pelo menos 100 GB.</li>
+  </ol>
+  <ol class="ajustes" lang="en">
+    <li><b>Brev provides Ubuntu 22.04; the repository needs 24.04.</b> The ROS 2 Jazzy bundled with Isaac Sim 6.2 only runs on 24.04, so Isaac Sim runs inside an <code>ubuntu:24.04</code> container with the GPU (<code>Dockerfile.isaac24</code>). The repository's ROS container is already 24.04 and runs next to it unchanged.</li>
+    <li><b>Build the ROS 2 workspace before tutorials 10 to 16:</b> <code>./scripts/build_ws.sh</code>. <code>tools/run_all_checks.sh</code> does not do it. Without the build, tutorial 10 reports <code>0/4 objects detected</code> (<code>Package 'lime_yolo' not found</code>) and the Nav2 and MoveIt tutorials fail for the same reason.</li>
+    <li><b>Do not add a second <code>nvidia_icd.json</code> in the container.</b> The NVIDIA toolkit already mounts <code>/etc/vulkan/icd.d/nvidia_icd.json</code>; with two files, <code>omni.rtx</code> reports "Multiple ICDs".</li>
+    <li><b>The container needs a named user for your UID.</b> The Dockerfile creates the user <code>lime</code>; without it, OptiX warns "Failed to obtain username".</li>
+    <li><b>The README's <code>git clone</code> points to <code>an-robotics/...</code>.</b> Use the LABRIOT fork: <a href="https://github.com/ItamarIliuk/turtlebot3-lime-isaac-sim">ItamarIliuk/turtlebot3-lime-isaac-sim</a>.</li>
+    <li><b>Brev's driver 570 worked</b>, although the project was tested on 580.</li>
+    <li><b><code>build_ws.sh</code> and <code>run_ros.sh</code> use the host's Docker:</b> run them outside the Isaac Sim container. <code>run_all_checks.sh</code> runs inside it and starts the ROS container through the Docker socket.</li>
+    <li><b>The <code>excesssupply_RTX4090</code> type shows up in <code>brev search</code>, but <code>brev create</code> refuses it</b> ("not a recognized type"). Pass a list of types to <code>--type</code> to have a fallback. AWS and GCP types come with a 10 GB disk and only work with the disk raised to at least 100 GB.</li>
+  </ol>
+</div></section>
+
+<section id="passos"><div class="wrap">
+  <h2><span lang="pt">Passo a passo na sua conta</span><span lang="en">Step by step on your account</span></h2>
+  <p class="sub" lang="pt">Você precisa da <a href="https://docs.nvidia.com/brev/">Brev CLI</a> num computador com Linux, macOS ou WSL, e dos dois arquivos abaixo salvos numa pasta.</p>
+  <p class="sub" lang="en">You need the <a href="https://docs.nvidia.com/brev/">Brev CLI</a> on a Linux, macOS or WSL computer, and the two files below saved in one folder.</p>
+  <div class="arquivos">
+    <a class="btn primary" href="rodar_na_brev.sh" download><span lang="pt">Baixar rodar_na_brev.sh</span><span lang="en">Download rodar_na_brev.sh</span></a>
+    <a class="btn ghost" href="Dockerfile.isaac24" download><span lang="pt">Baixar Dockerfile.isaac24</span><span lang="en">Download Dockerfile.isaac24</span></a>
+  </div>
+  <p class="sub" lang="pt" style="margin-top:14px">A imagem do <code>Dockerfile.isaac24</code> foi compilada e conferida na instância. O <code>rodar_na_brev.sh</code> reúne comandos testados um a um na rodada de 30/11, mas ainda não rodou inteiro de uma vez: se algo falhar, o log de cada passo fica em <code>/ephemeral/lime/logs/</code>.</p>
+  <p class="sub" lang="en" style="margin-top:14px">The <code>Dockerfile.isaac24</code> image was built and checked on the instance. <code>rodar_na_brev.sh</code> combines commands that were tested one by one in the Nov 30 run, but it has not yet run end to end in one go: if something fails, each step's log is in <code>/ephemeral/lime/logs/</code>.</p>
+  <ol class="passos" style="margin-top:22px">
+    <li><div>
+      <p lang="pt">Entre na conta e escolha uma GPU com RT cores (L4, L40, L40S, A10G, RTX 4090/6000):</p>
+      <p lang="en">Log in and pick a GPU with RT cores (L4, L40, L40S, A10G, RTX 4090/6000):</p>
+      <div class="cmd">brev login
+brev search gpu --min-vram 24 --sort price</div>
+    </div></li>
+    <li><div>
+      <p lang="pt">Crie a instância com um tipo de reserva e espere <code>RUNNING</code> e <code>READY</code> (~10 min):</p>
+      <p lang="en">Create the instance with a fallback type and wait for <code>RUNNING</code> and <code>READY</code> (~10 min):</p>
+      <div class="cmd">brev create lime-seunome --type hyperstack_L40,l40s-48gb.1x
+brev ls
+brev refresh</div>
+    </div></li>
+    <li><div>
+      <p lang="pt">Mande os dois arquivos e entre na máquina:</p>
+      <p lang="en">Copy the two files over and log in to the machine:</p>
+      <div class="cmd">scp rodar_na_brev.sh Dockerfile.isaac24 lime-seunome:~/
+ssh lime-seunome</div>
+    </div></li>
+    <li><div>
+      <p lang="pt">Dentro da instância, rode tudo (~1h30 na primeira vez). Depois, dá para rodar só alguns tutoriais, por exemplo <code>bash ~/rodar_na_brev.sh 06 13</code>.</p>
+      <p lang="en">On the instance, run everything (~1 h 30 min the first time). After that you can run just some tutorials, for example <code>bash ~/rodar_na_brev.sh 06 13</code>.</p>
+      <div class="cmd">bash ~/rodar_na_brev.sh</div>
+    </div></li>
+    <li><div>
+      <p lang="pt">No seu computador, baixe os vídeos e <b>apague a instância</b>. Só pare quando o <code>brev ls</code> mostrar "No instances in org".</p>
+      <p lang="en">On your computer, download the videos and <b>delete the instance</b>. Stop only when <code>brev ls</code> shows "No instances in org".</p>
+      <div class="cmd">scp lime-seunome:/ephemeral/lime/resultados.tgz .
+brev delete lime-seunome
+brev ls</div>
+    </div></li>
+  </ol>
+  <div class="notice" style="margin-top:22px">
+    <h3><span lang="pt">Apague a instância sempre</span><span lang="en">Always delete the instance</span></h3>
+    <p lang="pt">Ela cobra por hora enquanto existir, mesmo ociosa. Esquecida ligada uma noite, custa mais do que a rodada inteira.</p>
+    <p lang="en">It is billed by the hour for as long as it exists, even idle. Left on overnight, it costs more than the whole run.</p>
+  </div>
+</div></section>
+
+<section id="estudar"><div class="wrap">
+  <h2><span lang="pt">Rodar um tutorial à mão, para estudar</span><span lang="en">Run a tutorial by hand, to study it</span></h2>
+  <p class="sub" lang="pt">Depois que o script instalou tudo, rode cada tutorial em dois terminais dentro da instância. O exemplo é o 06, que dirige o robô pelo <code>/cmd_vel</code>; o vídeo sai em <code>docs/assets/video/meu_teste.mp4</code>.</p>
+  <p class="sub" lang="en">Once the script has installed everything, run each tutorial in two terminals on the instance. The example is tutorial 06, which drives the robot through <code>/cmd_vel</code>; the video is saved to <code>docs/assets/video/meu_teste.mp4</code>.</p>
+  <div class="cards two">
+    <div class="card">
+      <h3><span lang="pt">Terminal 1 · Isaac Sim</span><span lang="en">Terminal 1 · Isaac Sim</span></h3>
+      <div class="cmd">cd /ephemeral/lime/repo
+docker exec -it isaac bash -c "source scripts/isaac_env.sh &amp;&amp; python isaac/06_ros2_drive.py --headless --record meu_teste"</div>
+    </div>
+    <div class="card">
+      <h3><span lang="pt">Terminal 2 · ROS 2</span><span lang="en">Terminal 2 · ROS 2</span></h3>
+      <div class="cmd">cd /ephemeral/lime/repo
+./docker/run_ros.sh ros2 topic pub --times 100 -r 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.2}}"</div>
+    </div>
+  </div>
+  <p class="sub" lang="pt" style="margin-top:14px">Cada script aceita <code>--headless</code>, <code>--test</code> (checagem com PASS/FAIL) e <code>--record NOME</code>. O comando ROS de cada tutorial está na <a href="https://an-robotics.github.io/turtlebot3-lime-isaac-sim/">página dos tutoriais</a>. Ver a janela do Isaac Sim e o RViz ao vivo exige um desktop remoto na instância, que esta receita não cobre.</p>
+  <p class="sub" lang="en" style="margin-top:14px">Each script accepts <code>--headless</code>, <code>--test</code> (a PASS/FAIL check) and <code>--record NAME</code>. Each tutorial's ROS command is on the <a href="https://an-robotics.github.io/turtlebot3-lime-isaac-sim/">tutorials site</a>. Seeing the Isaac Sim window and RViz live needs a remote desktop on the instance, which this recipe does not cover.</p>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <h2><span lang="pt">Vídeos da rodada</span><span lang="en">Videos from the run</span></h2>
+  <p class="sub" lang="pt">Gravados em 30/11/2026, sem janela, pela câmera de gravação de cada script (<code>--record</code>). O do tutorial 10 é o que já vem no repositório, porque o check do YOLO não grava vídeo. O do 16 está em duas partes.</p>
+  <p class="sub" lang="en">Recorded on Nov 30, 2026, headless, by each script's recording camera (<code>--record</code>). The tutorial 10 video is the one shipped with the repository, because the YOLO check does not record video. Tutorial 16 is in two parts.</p>
+  <div class="videos">
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial01_hello_world.mp4"></video><figcaption>01 · <span lang="pt">Isaac Sim e Hello World</span><span lang="en">Isaac Sim basics and Hello World</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial02_import.mp4"></video><figcaption>02 · <span lang="pt">Importar o TurtleBot3 Lime (URDF → USD)</span><span lang="en">Import the TurtleBot3 Lime (URDF → USD)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial03_before_after.mp4"></video><figcaption>03 · <span lang="pt">Ajustar o robô: antes e depois</span><span lang="en">Tune the robot: before and after</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial03_tuned.mp4"></video><figcaption>03 · <span lang="pt">Robô ajustado</span><span lang="en">Tuned robot</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial04_hello_robot.mp4"></video><figcaption>04 · <span lang="pt">Mover pelo Python (Articulation API)</span><span lang="en">Move it from Python (Articulation API)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial05_action_graph.mp4"></video><figcaption>05 · <span lang="pt">Primeiro Action Graph (teclado)</span><span lang="en">First Action Graph (keyboard)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial06_ros2_drive.mp4"></video><figcaption>06 · <span lang="pt">Dirigir pelo /cmd_vel do ROS 2</span><span lang="en">Drive with ROS 2 /cmd_vel</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial07_odom_tf.mp4"></video><figcaption>07 · <span lang="pt">Odometria, TF e joint states</span><span lang="en">Odometry, TF and joint states</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial08_camera.mp4"></video><figcaption>08 · <span lang="pt">Câmera RealSense D435: RGB e profundidade</span><span lang="en">RealSense D435 camera: RGB and depth</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial09_lidar_imu.mp4"></video><figcaption>09 · LiDAR <span lang="pt">e</span><span lang="en">and</span> IMU</figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial10_yolo.mp4"></video><figcaption>10 · <span lang="pt">Detecção de objetos com YOLO (vídeo do repositório)</span><span lang="en">Object detection with YOLO (repository video)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial11_nav2.mp4"></video><figcaption>11 · <span lang="pt">Navegação com Nav2</span><span lang="en">Navigation with Nav2</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial12_moveit.mp4"></video><figcaption>12 · <span lang="pt">Braço com MoveIt 2</span><span lang="en">Arm control with MoveIt 2</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial13_all_together.mp4"></video><figcaption>13 · <span lang="pt">Pegar e colocar (YOLO, MoveIt 2, Nav2)</span><span lang="en">Pick and place (YOLO, MoveIt 2, Nav2)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial14_slam.mp4"></video><figcaption>14 · <span lang="pt">Mapa próprio com SLAM</span><span lang="en">Your own map with SLAM</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial15_patrol.mp4"></video><figcaption>15 · <span lang="pt">Árvores de comportamento (patrulha)</span><span lang="en">Behavior trees (patrol)</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial16_tidy_parte1.mp4"></video><figcaption>16 · <span lang="pt">Arrumar o quarto, parte 1 de 2</span><span lang="en">Tidy the room, part 1 of 2</span></figcaption></figure>
+    <figure class="fig"><video controls preload="metadata" playsinline src="videos/tutorial16_tidy_parte2.mp4"></video><figcaption>16 · <span lang="pt">Arrumar o quarto, parte 2 de 2</span><span lang="en">Tidy the room, part 2 of 2</span></figcaption></figure>
+  </div>
+  <div class="cta" style="margin-top:24px">
+    <a class="btn ghost" href="../../#projetos"><span lang="pt">Todos os projetos do LABRIOT</span><span lang="en">All LABRIOT projects</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 LABRIOT · UTFPR Ponta Grossa</p>
+  <p lang="pt">Os tutoriais e os scripts que geraram os vídeos são do projeto <a href="https://github.com/an-robotics/turtlebot3-lime-isaac-sim">turtlebot3-lime-isaac-sim</a> (Apache-2.0), com a descrição do robô do <a href="https://github.com/ROBOTIS-JAPAN-GIT/turtlebot3_lime">ROBOTIS-JAPAN-GIT/turtlebot3_lime</a>. Preços da Brev de 30/11/2026; podem mudar. NVIDIA, Isaac Sim e Brev são marcas da NVIDIA; TurtleBot é marca da Open Robotics; ROBOTIS é marca da ROBOTIS. Esta página não é endossada por essas empresas.</p>
+  <p lang="en">The tutorials and the scripts that produced the videos come from the <a href="https://github.com/an-robotics/turtlebot3-lime-isaac-sim">turtlebot3-lime-isaac-sim</a> project (Apache-2.0), with the robot description from <a href="https://github.com/ROBOTIS-JAPAN-GIT/turtlebot3_lime">ROBOTIS-JAPAN-GIT/turtlebot3_lime</a>. Brev prices as of Nov 30, 2026; they may change. NVIDIA, Isaac Sim and Brev are trademarks of NVIDIA; TurtleBot is a trademark of Open Robotics; ROBOTIS is a trademark of ROBOTIS. This page is not endorsed by these companies.</p>
+</div></footer>
+</body>
+</html>

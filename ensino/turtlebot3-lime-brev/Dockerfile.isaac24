@@ -1,0 +1,18 @@
+# Ubuntu 24.04 "host" for Isaac Sim 6.2 (pip) on a machine whose OS is Ubuntu 22.04 (e.g. Brev).
+# Isaac Sim runs here; the ROS 2 Jazzy container is started next to it through the host Docker socket.
+# The NVIDIA container toolkit mounts the driver libraries and /etc/vulkan/icd.d/nvidia_icd.json:
+# do NOT add a second nvidia_icd.json (omni.rtx then reports "Multiple ICDs ... for the same GPU").
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+    NVIDIA_DRIVER_CAPABILITIES=all NVIDIA_VISIBLE_DEVICES=all OMNI_KIT_ACCEPT_EULA=YES
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git sudo python3 \
+      libvulkan1 vulkan-tools libglu1-mesa libxt6t64 libxrandr2 libxinerama1 libxcursor1 libxi6 \
+      libsm6 libice6 libegl1 libgl1 libgomp1 libnss3 libxkbcommon0 ffmpeg docker.io \
+    && rm -rf /var/lib/apt/lists/*
+# The container runs as the host user (files in the repo stay yours); give that uid a name,
+# otherwise OptiX warns "Failed to obtain username". Build with --build-arg UID=$(id -u) GID=$(id -g).
+ARG UID=1000
+ARG GID=1000
+RUN (getent group $GID || groupadd -g $GID lime) && \
+    (getent passwd $UID && usermod -l lime -d /home/lime -m "$(getent passwd $UID | cut -d: -f1)" || useradd -m -u $UID -g $GID -s /bin/bash lime)
