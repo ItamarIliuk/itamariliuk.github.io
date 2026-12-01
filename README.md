@@ -21,4 +21,6 @@ A seção "Onde estamos" desta página e a seção "Eventos" das páginas dos pr
 python tools/atualizar_eventos.py
 ```
 
+Campos opcionais de cada evento: `link` (o link principal do rodapé), `links_extra` (mais links no rodapé, como posts e gravações, cada um com `url`, `pt` e `en`) e `foto`.
+
 A data do dia decide o que aparece como "Próximo" e o que vira "Realizado"; rode de novo depois de cada evento e publique os sites que mudaram.

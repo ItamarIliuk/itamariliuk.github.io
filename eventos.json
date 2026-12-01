@@ -131,7 +131,19 @@
         "url": "https://itamariliuk.github.io/palestras/ia-summit-passo-fundo-2026/",
         "pt": "Fotos e vídeos do Summit",
         "en": "Summit photos and videos"
-      }
+      },
+      "links_extra": [
+        {
+          "url": "https://www.linkedin.com/posts/itamar-iliuk-20040925_gemeosdigitais-digitaltwin-inteligenciaartificial-ugcPost-7533332446784745472-adM-/",
+          "pt": "Post da palestra no LinkedIn",
+          "en": "Keynote post on LinkedIn"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/itamar-iliuk-20040925_nvidiaomniverse-openusd-isaacsim-ugcPost-7533330905428488192-BQzW/",
+          "pt": "Post do workshop no LinkedIn",
+          "en": "Workshop post on LinkedIn"
+        }
+      ]
     },
     {
       "id": "webinar-embarcados-2026",

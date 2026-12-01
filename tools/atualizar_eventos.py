@@ -81,6 +81,8 @@ def evento_html(e, projs, hoje):
     itens = "".join(f'<li><span class="h">{i["hora"]}</span>{bi(i)}</li>' for i in e["itens"])
     lk = e.get("link")  # opcional: evento sem página pública fica sem o link
     link = f'<a href="{lk["url"]}">{bi(lk)} ↗</a>' if lk else ""
+    # opcional: mais links no rodapé (posts, gravações), cada um {"url", "pt", "en"}
+    link += "".join(f'<a href="{x["url"]}">{bi(x)} ↗</a>' for x in e.get("links_extra", []))
     chips = "".join(f'<a href="{projs[p]["url"]}">{html.escape(projs[p]["nome"])}</a>' for p in e["projetos"])
     ft = e.get("foto")  # opcional: {"src": URL absoluta, "w", "h", "alt": texto, "credito": {"pt","en"}}
     foto = (f'<figure class="foto"><img src="{ft["src"]}" width="{ft["w"]}" height="{ft["h"]}" loading="lazy" '
