@@ -561,8 +561,8 @@
         "en": "Mário Lobo Auditorium, Palácio das Araucárias, Curitiba, Brazil"
       },
       "resumo": {
-        "pt": "A convite do Governo do Paraná, a Dra. Itamar Iliuk fala sobre responsabilidade e segurança jurídica no uso de IA pelo setor público e participa da mesa-redonda.",
-        "en": "At the invitation of the Paraná State Government, Dr. Itamar Iliuk speaks on accountability and legal certainty in public-sector AI and joins the round table."
+        "pt": "A convite do Governo do Paraná, a Dra. Itamar Iliuk falou sobre responsabilidade e segurança jurídica no uso de IA pelo setor público, propôs diretrizes práticas para os órgãos e participou da mesa-redonda. A palestra e as propostas foram muito elogiadas.",
+        "en": "At the invitation of the Paraná State Government, Dr. Itamar Iliuk spoke on accountability and legal certainty in public-sector AI, proposed practical guidelines for agencies and joined the round table. The talk and the proposals were warmly praised."
       },
       "itens": [
         {
@@ -576,7 +576,22 @@
           "en": "Round table"
         }
       ],
-      "projetos": []
+      "projetos": [],
+      "foto": {
+        "src": "https://itamariliuk.github.io/assets/img/eventos/seminario-ia-pr-2026.jpg",
+        "w": 1280,
+        "h": 963,
+        "alt": "Dr. Itamar Iliuk speaking with a microphone on the stage of the Mário Lobo Auditorium, next to the title slide “Responsabilidade e segurança jurídica”",
+        "credito": {
+          "pt": "Foto: Seminário Estadual de IA e Inovação Pública",
+          "en": "Photo: State Seminar on AI and Public Innovation"
+        }
+      },
+      "link": {
+        "url": "https://itamariliuk.github.io/palestras/seminario-ia-setor-publico-pr-2026/",
+        "pt": "Fotos e resumo da palestra",
+        "en": "Talk summary and photos"
+      }
     }
   ]
 }
