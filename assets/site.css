@@ -126,6 +126,7 @@ footer p{margin:6px 0}
 .sede-fotos figure{margin:0}
 .sede-fotos img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
 .sede-fotos figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sede-link{margin:16px 0 0;font-weight:600}
 
 /* comandos copiáveis */
 .cmd{position:relative;background:var(--code-bg);border-radius:8px;padding:10px 74px 10px 12px;font:13px/1.55 "JetBrains Mono",Consolas,ui-monospace,monospace;color:var(--text);overflow-x:auto;white-space:pre}
