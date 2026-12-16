@@ -617,11 +617,16 @@
       ],
       "projetos": [],
       "link": {
-        "url": "https://luma.com/es2q2msc",
-        "pt": "Página do Meetup",
-        "en": "Meetup page"
+        "url": "https://itamariliuk.github.io/palestras/person-of-interest-rsi/",
+        "pt": "Slides e resumo da palestra",
+        "en": "Talk slides and summary"
       },
       "links_extra": [
+        {
+          "url": "https://luma.com/es2q2msc",
+          "pt": "Página do Meetup",
+          "en": "Meetup page"
+        },
         {
           "url": "https://www.linkedin.com/posts/aisafety-brazil_%C3%BAltimo-encontro-do-ano-online-e-gratuito-activity-7535629312641757184-wDHN",
           "pt": "Convite da AI Safety Brazil no LinkedIn",

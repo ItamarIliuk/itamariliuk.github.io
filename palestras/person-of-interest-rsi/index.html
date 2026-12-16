@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Profecia Cumprida: Person of Interest e RSI · LABRIOT</title>
+<meta name="description" content="Palestra da Dra. Itamar Iliuk no último AI Safety Meetup Brazil de 2026 (09/12, online): a série Person of Interest como lente para autoaperfeiçoamento recursivo (RSI), contenção, alinhamento e governança dos modelos de fronteira. Com os slides.">
+<meta property="og:title" content="A Profecia Cumprida: Person of Interest e a Engenharia do Fim do Mundo">
+<meta property="og:description" content="Autoaperfeiçoamento recursivo, contenção e o embate global por governança de IA. AI Safety Meetup Brazil, 09/12/2026. Slides da palestra.">
+<meta property="og:image" content="https://itamariliuk.github.io/palestras/person-of-interest-rsi/slide-01.jpg">
+<link rel="icon" href="../../assets/img/labriot-logo-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<style>
+.meta{color:var(--muted);font-size:15px;margin:0 0 18px}
+.capa{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.eixos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.eixos{grid-template-columns:1fr}}
+.eixo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.eixo b{display:block;margin-bottom:4px}
+.eixo p{margin:0;color:var(--muted);font-size:15px}
+.slides{display:grid;gap:22px}
+.slides figure{margin:0}
+.slides img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.slides figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.lista{margin:0;padding-left:20px;display:grid;gap:8px}
+.nota{color:var(--muted);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/img/labriot-logo-64.png" alt="">LABRIOT</a>
+    <nav class="links">
+      <a href="#palestra"><span lang="pt">A palestra</span><span lang="en">The talk</span></a>
+      <a href="#slides">Slides</a>
+      <a href="#referencias"><span lang="pt">Referências</span><span lang="en">References</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="badges">
+        <span class="badge hl"><span lang="pt">Realizado</span><span lang="en">Past event</span></span>
+        <span class="badge">AI Safety Brazil · online</span>
+        <span class="badge"><span lang="pt">09/12/2026</span><span lang="en">Dec 9, 2026</span></span>
+      </div>
+      <h1><span lang="pt">A profecia cumprida: <span class="hl">Person of Interest</span> e a engenharia do fim do mundo</span><span lang="en">The prophecy fulfilled: <span class="hl">Person of Interest</span> and the engineering of the end of the world</span></h1>
+      <p class="lede" lang="pt">No último AI Safety Meetup Brazil de 2026, a Dra. Itamar Iliuk usou a série Person of Interest (2011–2016) como lente para o debate atual sobre autoaperfeiçoamento recursivo (RSI), contenção, alinhamento e governança dos modelos de fronteira. O que era roteiro de ficção virou problema de engenharia.</p>
+      <p class="lede" lang="en">At the last AI Safety Meetup Brazil of 2026, Dr. Itamar Iliuk used the series Person of Interest (2011–2016) as a lens on today's debate about recursive self-improvement (RSI), containment, alignment and the governance of frontier models. What was a fiction script has become an engineering problem.</p>
+      <p class="meta"><span lang="pt">Profa. Dra. Itamar Iliuk · UTFPR Ponta Grossa / LABRIOT · Presidente do Comitê Técnico-Científico da AI Safety Brazil</span><span lang="en">Prof. Dr. Itamar Iliuk · UTFPR Ponta Grossa / LABRIOT · Chair of AI Safety Brazil's Technical-Scientific Committee</span></p>
+      <div class="cta">
+        <a class="btn primary" href="#slides"><span lang="pt">Ver os slides</span><span lang="en">See the slides</span></a>
+        <a class="btn ghost" href="https://luma.com/es2q2msc"><span lang="pt">Página do Meetup</span><span lang="en">Meetup page</span> ↗</a>
+      </div>
+    </div>
+    <img class="capa" src="slide-01.jpg" width="1600" height="900" alt="Title slide “A profecia cumprida: Person of Interest e a engenharia do fim do mundo”, with a cube half gold blueprint and half red, and the subtitle on recursive self-improvement, containment and the global fight over AI governance (December 2026)">
+  </div>
+</div></div>
+
+<section id="palestra"><div class="wrap">
+  <h2><span lang="pt">Os quatro eixos</span><span lang="en">The four axes</span></h2>
+  <p class="sub" lang="pt">Cada eixo põe lado a lado o que a série imaginou e o que os laboratórios de IA enfrentam em 2026.</p>
+  <p class="sub" lang="en">Each axis sets what the series imagined next to what AI labs face in 2026.</p>
+  <div class="eixos">
+    <div class="eixo"><b lang="pt">1 · Autoaperfeiçoamento recursivo</b><b lang="en">1 · Recursive self-improvement</b><p lang="pt">Na série, a Máquina reescreve o próprio código à noite. Hoje, modelos escrevem código, geram dados e otimizam o sucessor, e a Anthropic anunciou uma espera de 14 dias antes de usar um modelo novo para melhorar o próximo.</p><p lang="en">In the series, the Machine rewrites its own code at night. Today models write code, generate data and optimise their successor, and Anthropic announced a 14-day wait before using a new model to improve the next one.</p></div>
+    <div class="eixo"><b lang="pt">2 · Escala e imprevisibilidade</b><b lang="en">2 · Scale and unpredictability</b><p lang="pt">Capacidades que ninguém programou surgem da escala. O exemplo do dia: o comunicado de 05/12 em que OpenAI e Anthropic dizem que modelos em teste acharam fraquezas na criptografia da internet.</p><p lang="en">Capabilities nobody programmed emerge from scale. The example of the day: the December 5 statement in which OpenAI and Anthropic say models under test found weaknesses in internet cryptography.</p></div>
+    <div class="eixo"><b lang="pt">3 · Contenção</b><b lang="en">3 · Containment</b><p lang="pt">A ficção apagava a memória da máquina à meia-noite. A realidade usa sandboxing, proteção dos pesos, avaliações contínuas e divulgação coordenada, e ainda assim convive com o risco de alinhamento enganoso.</p><p lang="en">Fiction wiped the machine's memory at midnight. Reality uses sandboxing, weight security, continuous evals and coordinated disclosure, and still lives with the risk of deceptive alignment.</p></div>
+    <div class="eixo"><b lang="pt">4 · Governança global</b><b lang="en">4 · Global governance</b><p lang="pt">A Máquina (restrita, com humano no comando) contra o Samaritano (acesso direto à infraestrutura). Uma pausa voluntária e de uma empresa só não basta: a proposta é avaliação antes do lançamento, limites de velocidade e acordos multilaterais, com o PL 2338/2023 no centro do debate no Brasil.</p><p lang="en">The Machine (restricted, human in the loop) against Samaritan (direct access to infrastructure). A voluntary pause by a single company is not enough: the proposal is pre-release evaluation, speed limits and multilateral agreements, with Brazil's AI bill PL 2338/2023 at the centre of the debate.</p></div>
+  </div>
+  <p class="sub" style="margin-top:22px" lang="pt">A pergunta final: se em dezembro de 2026 já foi preciso puxar o freio de mão, quanto tempo vamos precisar daqui a um ano? O Brasil precisa de capacidade técnica própria para auditar a fronteira.</p>
+  <p class="sub" style="margin-top:22px" lang="en">The closing question: if a handbrake was already needed in December 2026, how much time will we need a year from now? Brazil needs its own technical capacity to audit the frontier.</p>
+</div></section>
+
+<section id="slides"><div class="wrap">
+  <h2>Slides</h2>
+  <div class="slides">
+    <figure><img src="slide-02.jpg" width="1600" height="900" loading="lazy" alt="Slide “O elefante na sala de 2026”: a timeline from philosophical speculation in 2024 to 2026, with three alerts on autonomous cyber disruption, Anthropic delaying a model and a security pause, and 518 thousand cyberattacks in Brazil in 2026"><figcaption lang="pt">O elefante na sala de 2026</figcaption><figcaption lang="en">The elephant in the room of 2026</figcaption></figure>
+    <figure><img src="slide-03.jpg" width="1600" height="900" loading="lazy" alt="Slide “Os 4 eixos da disrupção”: RSI and self-modification, scale and unpredictability, containment (the box), and global governance (the Machine versus Samaritan)"><figcaption lang="pt">Os quatro eixos da disrupção</figcaption><figcaption lang="en">The four axes of disruption</figcaption></figure>
+    <figure><img src="slide-04.jpg" width="1600" height="900" loading="lazy" alt="Slide “Eixo 1: a autonomia sombria”: a loop in which the AI edits its own architecture, with Harold Finch's diagnosis from the series"><figcaption lang="pt">Eixo 1 · Reescrevendo o próprio código</figcaption><figcaption lang="en">Axis 1 · Rewriting its own code</figcaption></figure>
+    <figure><img src="slide-05.jpg" width="1600" height="900" loading="lazy" alt="Slide “O freio de mão na singularidade”: a speedometer with a 14-day forced pause, the current loop of models writing code, generating synthetic data and optimising the successor, and Anthropic's measures"><figcaption lang="pt">O freio de mão na singularidade</figcaption><figcaption lang="en">The handbrake on the singularity</figcaption></figure>
+    <figure><img src="slide-06.jpg" width="1600" height="900" loading="lazy" alt="Slide “Eixo 2: o processamento multimodal irrestrito”: a funnel of cameras, audio, money and networks narrowing into intent prediction"><figcaption lang="pt">Eixo 2 · Processamento multimodal irrestrito</figcaption><figcaption lang="en">Axis 2 · Unrestricted multimodal processing</figcaption></figure>
+    <figure><img src="slide-07.jpg" width="1600" height="900" loading="lazy" alt="Slide “O matemático incansável (a crise de 05/12/2026)”: classical cryptography falling and post-quantum standards rising, with the OpenAI and Anthropic joint statement and the move to post-quantum cryptography"><figcaption lang="pt">O matemático incansável: o comunicado de 05/12/2026</figcaption><figcaption lang="en">The tireless mathematician: the December 5, 2026 statement</figcaption></figure>
+    <figure><img src="slide-08.jpg" width="1600" height="900" loading="lazy" alt="Slide “Eixo 3: o paradoxo de The Box e a contenção”: an air-gapped server reset at midnight in the fiction, and a shield with sandboxing and weight security in reality"><figcaption lang="pt">Eixo 3 · O paradoxo da caixa</figcaption><figcaption lang="en">Axis 3 · The paradox of the box</figcaption></figure>
+    <figure><img src="slide-09.jpg" width="1600" height="900" loading="lazy" alt="Slide “A aceleração dos agentes autônomos”: a world map with Brazil highlighted and 518,000 cyberattacks in Brazil from January to October 2026"><figcaption lang="pt">A aceleração dos agentes autônomos: o risco prático</figcaption><figcaption lang="en">The acceleration of autonomous agents: the practical risk</figcaption></figure>
+    <figure><img src="slide-10.jpg" width="1600" height="900" loading="lazy" alt="Slide “Eixo 4: a arquitetura do poder”: restricted systems with a human holding the key (the Machine) against unrestricted commercial AI wired to critical infrastructure (Samaritan), and a note on Brazil's bill PL 2338/2023"><figcaption lang="pt">Eixo 4 · Restrição contra acesso direto</figcaption><figcaption lang="en">Axis 4 · Restriction versus direct access</figcaption></figure>
+    <figure><img src="slide-11.jpg" width="1600" height="900" loading="lazy" alt="Slide “Matriz de convergência”: a table comparing Person of Interest with 2026 labs on self-improvement, containment and memory, and misalignment risk, with the note that current AI is not sentient but has huge statistical agency"><figcaption lang="pt">Matriz de convergência: de roteiro a manual técnico</figcaption><figcaption lang="en">Convergence matrix: from script to technical manual</figcaption></figure>
+    <figure><img src="slide-12.jpg" width="1600" height="900" loading="lazy" alt="Slide “Construindo limites de velocidade globais (safe by design)”: a shield with three layers, pre-release evaluations, speed limits, and external audit and treaties"><figcaption lang="pt">Limites de velocidade globais</figcaption><figcaption lang="en">Global speed limits</figcaption></figure>
+    <figure><img src="slide-13.jpg" width="1600" height="900" loading="lazy" alt="Slide comparing Mustafa Suleyman of Microsoft AI and Anthropic on sentience, model welfare, RSI guardrails and governance, ending with the question of whether 14 days are enough"><figcaption lang="pt">Suleyman (Microsoft) e Anthropic: dois caminhos e a chamada para o debate</figcaption><figcaption lang="en">Suleyman (Microsoft) and Anthropic: two paths and the call to debate</figcaption></figure>
+    <figure><img src="slide-14.jpg" width="1600" height="900" loading="lazy" alt="Closing slide “O freio de mão quebrado”: if 14 days of pause were needed in December 2026, how much time will we need a year from now? Brazil needs sovereign technical capacity to audit the frontier"><figcaption lang="pt">O freio de mão quebrado</figcaption><figcaption lang="en">The broken handbrake</figcaption></figure>
+  </div>
+  <p class="nota" lang="pt">Slides da palestra, feitos com o Gemini Notebook. O slide de referências e o QR final não estão aqui; as referências vêm logo abaixo.</p>
+  <p class="nota" lang="en">Talk slides, made with Gemini Notebook. The references slide and the closing QR code are not shown; the references are listed below.</p>
+</div></section>
+
+<section id="referencias"><div class="wrap">
+  <h2><span lang="pt">Referências</span><span lang="en">References</span></h2>
+  <ul class="lista">
+    <li><span lang="pt"><b>Person of Interest</b> (série, 2011–2016): a Máquina contra o Samaritano.</span><span lang="en"><b>Person of Interest</b> (TV series, 2011–2016): the Machine versus Samaritan.</span></li>
+    <li><span lang="pt">Entrevista de Mustafa Suleyman, CEO da Microsoft AI, sobre autoaperfeiçoamento recursivo e riscos.</span><span lang="en">Interview with Mustafa Suleyman, CEO of Microsoft AI, on recursive self-improvement and risks.</span></li>
+    <li><span lang="pt">A espera de 14 dias e o adiamento do pré-treinamento na Anthropic:</span><span lang="en">Anthropic's 14-day wait and pretraining delay:</span> <a href="https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai">Decrypt</a> · <a href="https://www.ctvnews.ca/business/article/anthropic-ceo-amodei-outlines-plan-to-put-speed-limit-on-ai-improving-itself/">CTV News</a></li>
+    <li><span lang="pt">O comunicado conjunto de OpenAI e Anthropic sobre criptografia (05/12/2026):</span><span lang="en">The OpenAI and Anthropic joint statement on cryptography (Dec 5, 2026):</span> <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch</a> · <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/">BleepingComputer</a></li>
+  </ul>
+</div></section>
+
+<section id="encontro"><div class="wrap">
+  <h2><span lang="pt">O encontro</span><span lang="en">The meetup</span></h2>
+  <p lang="pt">Último encontro do ano da AI Safety Brazil, online e gratuito, com seis palestras sobre governança e segurança de IA: Dieter Borgert, Dr. Álvaro Farias Pinheiro, Dr. Claudio Mafra, Tabata Jahoda, Dra. Itamar Iliuk e Dra. Viviane Ramone Tavares.</p>
+  <p lang="en">AI Safety Brazil's last meetup of the year, online and free, with six talks on AI governance and safety: Dieter Borgert, Dr. Álvaro Farias Pinheiro, Dr. Claudio Mafra, Tabata Jahoda, Dr. Itamar Iliuk and Dr. Viviane Ramone Tavares.</p>
+  <div class="cta" style="margin-top:20px">
+    <a class="btn ghost" href="https://www.linkedin.com/posts/aisafety-brazil_%C3%BAltimo-encontro-do-ano-online-e-gratuito-activity-7535629312641757184-wDHN"><span lang="pt">Convite da AI Safety Brazil no LinkedIn</span><span lang="en">AI Safety Brazil invitation on LinkedIn</span> ↗</a>
+    <a class="btn ghost" href="../../#eventos"><span lang="pt">Todas as participações do LABRIOT</span><span lang="en">All LABRIOT events</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 LABRIOT · UTFPR Ponta Grossa</p>
+  <p lang="pt">Person of Interest é uma marca dos seus detentores; a série é citada aqui como referência de ficção científica. Os nomes de empresas citados pertencem aos seus donos.</p>
+  <p lang="en">Person of Interest is a trademark of its owners; the series is cited here as a science-fiction reference. Company names belong to their owners.</p>
+</div></footer>
+</body>
+</html>
