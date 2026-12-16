@@ -592,6 +592,42 @@
         "pt": "Fotos e resumo da palestra",
         "en": "Talk summary and photos"
       }
+    },
+    {
+      "id": "ai-safety-meetup-dez-2026",
+      "data": "2026-12-09",
+      "titulo": {
+        "pt": "AI Safety Meetup Brazil · último encontro de 2026",
+        "en": "AI Safety Meetup Brazil · last meetup of 2026"
+      },
+      "local": {
+        "pt": "AI Safety Brazil · online",
+        "en": "AI Safety Brazil · online"
+      },
+      "resumo": {
+        "pt": "Último encontro do ano, online e gratuito, com seis palestras sobre governança e segurança de IA. A Dra. Itamar Iliuk, presidente do Comitê Técnico-Científico da AI Safety Brazil, usou a série Person of Interest (2011–2016) para discutir autoaperfeiçoamento recursivo (RSI), contenção, alinhamento e governança dos modelos de fronteira.",
+        "en": "Last meetup of the year, online and free, with six talks on AI governance and safety. Dr. Itamar Iliuk, chair of AI Safety Brazil's Technical-Scientific Committee, used the series Person of Interest (2011–2016) to discuss recursive self-improvement (RSI), containment, alignment and the governance of frontier models."
+      },
+      "itens": [
+        {
+          "hora": "19h30",
+          "pt": "Palestra “A Profecia Cumprida: Person of Interest e a Engenharia do Fim do Mundo”",
+          "en": "Talk “The Prophecy Fulfilled: Person of Interest and the Engineering of the End of the World”"
+        }
+      ],
+      "projetos": [],
+      "link": {
+        "url": "https://luma.com/es2q2msc",
+        "pt": "Página do Meetup",
+        "en": "Meetup page"
+      },
+      "links_extra": [
+        {
+          "url": "https://www.linkedin.com/posts/aisafety-brazil_%C3%BAltimo-encontro-do-ano-online-e-gratuito-activity-7535629312641757184-wDHN",
+          "pt": "Convite da AI Safety Brazil no LinkedIn",
+          "en": "AI Safety Brazil invitation on LinkedIn"
+        }
+      ]
     }
   ]
 }
