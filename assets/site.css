@@ -120,6 +120,13 @@ footer p{margin:6px 0}
 .inception .logo-box img{width:88px;height:88px}
 .inception p{margin:0;color:var(--muted);flex:1;min-width:220px}
 
+/* sede (Bloco Laranja) */
+.sede-fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.sede-fotos{grid-template-columns:1fr}}
+.sede-fotos figure{margin:0}
+.sede-fotos img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.sede-fotos figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+
 /* comandos copiáveis */
 .cmd{position:relative;background:var(--code-bg);border-radius:8px;padding:10px 74px 10px 12px;font:13px/1.55 "JetBrains Mono",Consolas,ui-monospace,monospace;color:var(--text);overflow-x:auto;white-space:pre}
 .copiar{position:absolute;top:6px;right:6px;font:600 12px Inter,sans-serif;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
